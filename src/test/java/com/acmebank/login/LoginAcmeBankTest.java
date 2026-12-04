@@ -103,4 +103,15 @@ public class LoginAcmeBankTest {
         assertEquals("Credenciales inválidas", mensaje.getText());
         tomarCaptura("p2_escenario2_credenciales_invalidas.png");
     }
+
+    @Test
+    @Order(4)
+    @DisplayName("Escenario 3 - Campos vacios")
+    void test3_camposVacios() {
+        driver.findElement(By.id("loginBtn")).click();
+
+        WebElement mensaje = driver.findElement(By.id("mensaje"));
+        assertEquals("Todos los campos son obligatorios", mensaje.getText());
+        tomarCaptura("p2_escenario3_campos_vacios.png");
+    }
 }
