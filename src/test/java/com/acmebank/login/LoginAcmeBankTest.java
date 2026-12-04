@@ -1,5 +1,6 @@
 package com.acmebank.login;
 
+import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.MethodOrderer;
@@ -13,6 +14,7 @@ import org.openqa.selenium.TakesScreenshot;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.chrome.ChromeOptions;
+import org.openqa.selenium.remote.RemoteWebDriver;
 
 import java.io.File;
 import java.io.IOException;
@@ -24,6 +26,7 @@ import java.time.Duration;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNull;
 
 @TestMethodOrder(MethodOrderer.OrderAnnotation.class)
 public class LoginAcmeBankTest {
@@ -113,5 +116,24 @@ public class LoginAcmeBankTest {
         WebElement mensaje = driver.findElement(By.id("mensaje"));
         assertEquals("Todos los campos son obligatorios", mensaje.getText());
         tomarCaptura("p2_escenario3_campos_vacios.png");
+    }
+
+    @Test
+    @Order(5)
+    @DisplayName("C) Cerrar la sesion usando driver.quit()")
+    void test4_cerrarSesionConDriverQuit() {
+        assertNotNull(((RemoteWebDriver) driver).getSessionId(), "La sesion debe estar activa antes de quit()");
+        driver.quit();
+        assertNull(((RemoteWebDriver) driver).getSessionId(), "La sesion debe quedar cerrada tras driver.quit()");
+        System.out.println("ACME_LOG: Sesion cerrada correctamente con driver.quit()");
+        driver = null;
+    }
+
+    @AfterEach
+    void cerrarSesion() {
+        if (driver != null) {
+            driver.quit();
+            System.out.println("ACME_LOG: Navegador cerrado con driver.quit() en @AfterEach");
+        }
     }
 }
