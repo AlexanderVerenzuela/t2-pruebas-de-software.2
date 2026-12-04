@@ -90,4 +90,17 @@ public class LoginAcmeBankTest {
         assertEquals("Bienvenido, admin", mensaje.getText());
         tomarCaptura("p2_escenario1_login_exitoso.png");
     }
+
+    @Test
+    @Order(3)
+    @DisplayName("Escenario 2 - Credenciales invalidas")
+    void test2_credencialesInvalidas() {
+        driver.findElement(By.id("username")).sendKeys("usuario_incorrecto");
+        driver.findElement(By.id("password")).sendKeys("clave_incorrecta");
+        driver.findElement(By.id("loginBtn")).click();
+
+        WebElement mensaje = driver.findElement(By.id("mensaje"));
+        assertEquals("Credenciales inválidas", mensaje.getText());
+        tomarCaptura("p2_escenario2_credenciales_invalidas.png");
+    }
 }
