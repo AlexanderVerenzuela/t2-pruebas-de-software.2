@@ -6,7 +6,9 @@ import org.junit.jupiter.api.MethodOrderer;
 import org.junit.jupiter.api.Order;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.TestMethodOrder;
+import org.openqa.selenium.By;
 import org.openqa.selenium.OutputType;
+import org.openqa.selenium.WebElement;
 import org.openqa.selenium.TakesScreenshot;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
@@ -74,5 +76,18 @@ public class LoginAcmeBankTest {
     void testA_configuracionWebDriverYNavegacion() {
         assertEquals("ACME Bank - Login", driver.getTitle());
         tomarCaptura("p2_A_configuracion_webdriver.png");
+    }
+
+    @Test
+    @Order(2)
+    @DisplayName("Escenario 1 - Login exitoso")
+    void test1_loginExitoso() {
+        driver.findElement(By.id("username")).sendKeys("admin");
+        driver.findElement(By.id("password")).sendKeys("12345");
+        driver.findElement(By.id("loginBtn")).click();
+
+        WebElement mensaje = driver.findElement(By.id("mensaje"));
+        assertEquals("Bienvenido, admin", mensaje.getText());
+        tomarCaptura("p2_escenario1_login_exitoso.png");
     }
 }
